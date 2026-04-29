@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quiz Interativo - Descubra Seu Perfil Culinário Africano">
+    <title>Qual é o Seu Perfil Culinário Africano? | Receitas de Moçambique</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="background-overlay"></div>
+        <i class="fas fa-pepper-hot floating-element"></i>
+        <i class="fas fa-leaf floating-element"></i>
+        <i class="fas fa-drumstick-bite floating-element"></i>
+        <i class="fas fa-utensils floating-element"></i>
+        <i class="fas fa-bowl-food floating-element"></i>
+        <i class="fas fa-wheat-awn floating-element"></i>
+        <div class="sparkle" style="top: 15%; left: 25%;"></div>
+        <div class="sparkle" style="top: 35%; left: 60%; animation-delay: 1s;"></div>
+        <div class="sparkle" style="top: 65%; left: 35%; animation-delay: 2s;"></div>
+    </div>
+
+    <div class="quiz-container">
+        <!-- TELA DE ABERTURA -->
+        <div id="welcome-section" class="quiz-section active">
+            <div class="card">
+                <div style="text-align: center;">
+                    <span class="highlight-badge"><i class="fas fa-star"></i> Quiz Exclusivo</span>
+                </div>
+                <h1 class="quiz-title"><i class="fas fa-map-location-dot"></i> Descubra Qual é o Seu Perfil Culinário Africano</h1>
+                <p class="quiz-subtitle">Responda 7 perguntas rápidas e receba uma recomendação personalizada de receitas moçambicanas.</p>
+                <div style="text-align: center; margin: 40px 0;">
+                    <i class="fas fa-utensils" style="font-size: 5rem; color: var(--gold);"></i>
+                </div>
+                <button class="cta-button" onclick="startQuiz()"><i class="fas fa-rocket"></i> COMEÇAR QUIZ AGORA</button>
+                <div class="trust-badges">
+                    <div class="trust-badge"><i class="fas fa-check-circle"></i> 100% Gratuito</div>
+                    <div class="trust-badge"><i class="fas fa-bolt"></i> Resultados Imediatos</div>
+                    <div class="trust-badge"><i class="fas fa-users"></i> +5.000 Participantes</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PERGUNTAS -->
+        <div id="quiz-section" class="quiz-section">
+            <div class="card">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-step" id="progress-text">Passo 1 de 7</span>
+                        <span id="progress-percent">14%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 14%;"></div></div>
+                </div>
+                <h2 class="question-title" id="question-title"></h2>
+                <div class="options-container" id="options-container"></div>
+            </div>
+        </div>
+
+        <!-- CAPTURA DE LEADS -->
+        <div id="lead-capture-section" class="quiz-section">
+            <div class="card">
+                <div style="text-align: center;">
+                    <i class="fas fa-gift" style="font-size: 4rem; color: var(--gold); margin-bottom: 25px;"></i>
+                    <h2 class="quiz-title">Seu Resultado Está Pronto! 🎁</h2>
+                    <p class="quiz-subtitle">Informe seus dados para receber sua análise personalizada:</p>
+                </div>
+                <form id="lead-form" onsubmit="submitLead(event)">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-user"></i> Nome Completo</label>
+                        <i class="fas fa-user form-input-icon"></i>
+                        <input type="text" class="form-input" id="lead-name" placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                        <i class="fas fa-envelope form-input-icon"></i>
+                        <input type="email" class="form-input" id="lead-email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fab fa-whatsapp"></i> WhatsApp (Opcional)</label>
+                        <i class="fab fa-whatsapp form-input-icon"></i>
+                        <input type="tel" class="form-input" id="lead-phone" placeholder="+258 84 XXX XXXX">
+                    </div>
+                    <button type="submit" class="cta-button" id="submit-btn"><i class="fas fa-lock"></i> VER MEU RESULTADO AGORA</button>
+                    <div class="form-security"><i class="fas fa-shield-alt"></i> Seus dados estão 100% seguros</div>
+                </form>
+            </div>
+        </div>
+
+        <!-- LOADING -->
+        <div id="loading-section" class="quiz-section">
+            <div class="card">
+                <div class="loading-container">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Analisando suas respostas...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTADO A (PREMIUM) -->
+        <div id="result-a-section" class="quiz-section">
+            <div class="card">
+                <div class="result-badge bounce-in"><i class="fas fa-crown"></i></div>
+                <h2 class="result-title">PERFIL GOURMET TRADICIONAL</h2>
+                <p class="result-description">🎉 <strong>Parabéns!</strong> Seu perfil é <strong>PERFEITO</strong> para o eBook <strong>"RECEITAS DE MOÇAMBIQUE"</strong>!</p>
+                <div class="price-box">
+                    <p class="price-original">De 1.500 MZN</p>
+                    <p class="price-current">315 MZN</p>
+                    <p class="price-save"><i class="fas fa-piggy-bank"></i> Economiza 79%!</p>
+                </div>
+                <div class="timer-container">
+                    <p class="timer-label"><i class="fas fa-clock"></i> Oferta expira em:</p>
+                    <div class="timer-display" id="timer-a">15:00</div>
+                </div>
+                <div class="purchase-counter">
+                    <div class="counter-number" id="purchase-count-a">47</div>
+                    <div class="counter-text">pessoas compraram hoje</div>
+                </div>
+                <a href="https://terra-mae-flavors.lovable.app" class="cta-button" style="text-decoration: none; display: inline-flex;"><i class="fas fa-shopping-cart"></i> VER MINHA OFERTA</a>
+            </div>
+        </div>
+
+        <!-- RESULTADO B (DOWNSELL) -->
+        <div id="result-b-section" class="quiz-section">
+            <div class="card" style="border-color: rgba(234, 88, 12, 0.5);">
+                <div style="text-align: center;"><span class="downsell-badge"><i class="fas fa-bolt"></i> OFERTA ESPECIAL</span></div>
+                <div class="result-badge bounce-in" style="background: var(--gradient-orange);"><i class="fas fa-seedling"></i></div>
+                <h2 class="result-title" style="color: #f97316;">PERFIL EM DESCOBERTA</h2>
+                <p class="result-description">✨ <strong>Percebemos que você está começando!</strong> Preparamos uma oferta especial para você.</p>
+                <div class="downsell-box">
+                    <h3 class="downsell-title"><i class="fas fa-book-open"></i> GUIA RÁPIDO: 10 RECEITAS EM 30 MINUTOS</h3>
+                    <ul class="downsell-features">
+                        <li>10 receitas tradicionais moçambicanas</li>
+                        <li>Tempo máximo: 30 minutos</li>
+                        <li>Ingredientes acessíveis</li>
+                        <li>Passo a passo simples</li>
+                    </ul>
+                    <p class="downsell-compare">De 500 MZN</p>
+                    <p class="downsell-price">150 MZN</p>
+                    <p class="downsell-save"><i class="fas fa-piggy-bank"></i> Economiza 70%!</p>
+                    <a href="https://terra-mae-flavors.lovable.app" class="cta-button orange" style="text-decoration: none; display: inline-flex;"><i class="fas fa-bolt"></i> QUERO COMEÇAR AGORA</a>
+                    <div class="trust-badges" style="margin-top: 20px;">
+                        <div class="trust-badge"><i class="fas fa-download"></i> Acesso Imediato</div>
+                        <div class="trust-badge"><i class="fas fa-shield-alt"></i> Garantia 7 Dias</div>
+                    </div>
+                </div>
+                <div class="upgrade-offer">
+                    <h4><i class="fas fa-crown"></i> QUER IR ALÉM?</h4>
+                    <p>Falta apenas <strong>165 MZN</strong> para upgrade ao eBook completo!</p>
+                    <a href="https://terra-mae-flavors.lovable.app" class="cta-button secondary" style="text-decoration: none; display: inline-flex;"><i class="fas fa-arrow-up"></i> FAZER UPGRADE</a>
+                </div>
+                <div class="timer-container">
+                    <p class="timer-label"><i class="fas fa-clock"></i> Oferta expira em:</p>
+                    <div class="timer-display" id="timer-b">10:00</div>
+                </div>
+                <div class="purchase-counter">
+                    <div class="counter-number" id="purchase-count-b">32</div>
+                    <div class="counter-text">pessoas compraram o Guia hoje</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
